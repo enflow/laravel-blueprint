@@ -1,6 +1,7 @@
 <?php
 
 use App\Providers\AppServiceProvider;
+use Enflow\OutdatedBrowser\OutdatedBrowserMiddleware;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -16,7 +17,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->redirectUsersTo(AppServiceProvider::HOME);
 
         $middleware->web([
-            \Enflow\OutdatedBrowser\OutdatedBrowserMiddleware::class,
+            OutdatedBrowserMiddleware::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
